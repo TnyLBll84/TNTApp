@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="TNTApp.Views.SetupPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Setup">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <Label Text="Quiz Setup" FontSize="24" FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <!-- Box 1: Number of Questions -->
+            <Frame Padding="16" CornerRadius="14" HorizontalOptions="Center" WidthRequest="340">
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Label Text="Number of Questions" FontAttributes="Bold"
+                           HorizontalOptions="Center" />
+
+                    <Label Text="{Binding QuestionAmount}"
+                           FontSize="40"
+                           HorizontalOptions="Center" />
+
+                    <Stepper Minimum="1"
+                             Maximum="50"
+                             Increment="1"
+                             Value="{Binding QuestionAmount}"
+                             HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Box 2: Category -->
+            <Frame Padding="16" CornerRadius="14" HorizontalOptions="Center" WidthRequest="340">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Category" FontAttributes="Bold"
+                           HorizontalOptions="Center" />
+
+                    <Picker Title="Select a category"
+                            ItemsSource="{Binding Categories}"
+                            ItemDisplayBinding="{Binding Name}"
+                            SelectedItem="{Binding SelectedCategory}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Box 3: Difficulty -->
+            <Frame Padding="16" CornerRadius="14" HorizontalOptions="Center" WidthRequest="340">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Difficulty" FontAttributes="Bold"
+                           HorizontalOptions="Center" />
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                        <RadioButton Grid.Column="0" Content="Easy" GroupName="difficulty"
+                                     IsChecked="{Binding IsEasy}" />
+                        <RadioButton Grid.Column="1" Content="Medium" GroupName="difficulty"
+                                     IsChecked="{Binding IsMedium}" />
+                        <RadioButton Grid.Column="2" Content="Hard" GroupName="difficulty"
+                                     IsChecked="{Binding IsHard}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Box 4: Type -->
+            <Frame Padding="16" CornerRadius="14" HorizontalOptions="Center" WidthRequest="340">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Type" FontAttributes="Bold"
+                           HorizontalOptions="Center" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <RadioButton Grid.Column="0" Content="Multiple Choice" GroupName="type"
+                                     IsChecked="{Binding IsMultipleChoice}" />
+                        <RadioButton Grid.Column="1" Content="T/F" GroupName="type"
+                                     IsChecked="{Binding IsTrueFalse}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="Start Quiz"
+                    Command="{Binding StartQuizCommand}"
+                    HorizontalOptions="Center"
+                    WidthRequest="340" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
